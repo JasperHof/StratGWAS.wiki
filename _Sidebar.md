@@ -4,7 +4,7 @@
 * [3. Workflow](Workflow)
   * [3.1 Stratify cases](Workflow#step-1--stratification)
   * [3.2 Compute genetic covariance](Workflow#step-2--genetic-covariance-estimation)
-  * [3.3 Compute transformed phenotype](Workflow)
+  * [3.3 Compute transformed phenotype](Workflow#step-3--compute-transformed-phenotype)
   * [3.4 GWAS analysis](Workflow)
 * [4. Examples](Examples)
 * [5. Output Files](Output-Files)
