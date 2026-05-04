@@ -4,7 +4,7 @@ Welcome to the StratGWAS wiki!
 
 ## Quick Links
 - [Installation and Quick Start](Getting-Started)
-- [Method](Background-and-Methods)
+- [Background and overview of method](Background-and-Methods)
 - [Workflow](Workflow)
 - [Example code](Examples)
 - [Output files](Output-Files)
