@@ -27,3 +27,70 @@ The returned object includes:
 - `$multi` — multi-phenotype matrix (one column per stratum)
 - `$strat_miss` — IDs of cases with missing stratification data
 - `$strat_details` — details per variable (categories, K, etc.)
+
+# Step 2 – Genetic Covariance Estimation
+
+## Function: `compute_gencov()`
+
+Estimates genetic covariances and correlations between strata using 
+a SumHer-based approach via LDAK. This step is computationally intensive 
+and runs a GWAS for each stratum internally.
+
+## Usage
+
+```r
+gencov <- compute_gencov(strata, filename, nr_blocks = 1000, outfile)
+```
+
+## Key Arguments
+| Argument | Description |
+|---|---|
+| `strata` | Output from `stratify()` |
+| `filename` | PLINK file prefix |
+| `nr_blocks` | Number of jackknife blocks for SE estimation |
+| `outfile` | Output file prefix |
+
+## Output
+- `$gencov` — genetic covariance matrix between strata
+- `$gencor` — genetic correlation matrix
+- `$hers` — per-stratum SNP heritabilities
+
+# Step 3 – Compute Transformed Phenotype
+
+## Function: `transform()`
+
+Computes a single transformed phenotype as a weighted combination of 
+stratum indicators. Weights are derived from the genetic covariance 
+structure to maximise expected GWAS power.
+
+## Usage
+
+```r
+trans <- transform(strata, gencov, outfile)
+```
+
+## Output
+- `$transformed_pheno` — the transformed phenotype values
+- `$weights` — per-stratum weights used in transformation
+- `$inflation_criteria` — expected lambda inflation (useful QC metric for 
+  continuous stratification variables)
+
+# Step 4 – GWAS Analysis
+
+## Function: `linear()`
+
+Performs genome-wide linear regression on the transformed phenotype, 
+optionally including covariates.
+
+## Usage
+
+```r
+results <- linear(trans, filename, outfile, nr_blocks = 1000, cov = cov)
+```
+
+## Notes
+- Uses linear regression regardless of the original phenotype scale, 
+  since the transformed phenotype is continuous
+- Including covariates (especially PCs) is strongly recommended to 
+  control for population stratification
+- Output is written to `<outfile>.assoc`
