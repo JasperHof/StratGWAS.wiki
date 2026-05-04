@@ -1,0 +1,1 @@
+The Docker image containing the StratGWAS R package can be found [here](https://hub.docker.com/repository/docker/jasperhof/stratgwas/general).
