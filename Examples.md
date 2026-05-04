@@ -1,3 +1,5 @@
+# Examples
+
 The `StratGWAS` package includes example data to run StratGWAS. The following code can be run to load the data:
 ```
 data(pheno)
@@ -9,6 +11,7 @@ filename <- gsub(".bed", "", filename_bed)
 outfile <- tempfile("gwas")
 ```
 
+It is also possible to load a categorical stratification variable using `data(strat_cat)`.
 Next, the following functions execute the StratGWAS workflow:
 
 ```     
@@ -19,6 +22,8 @@ gencov <- compute_gencov(strata, filename, nr_blocks = 1000, outfile)
 trans <- transform(strata, gencov, outfile)
 linear(trans, filename, outfile, nr_blocks = 1000, cov = cov)
 ```
+
+To repeat this procedure with a categorical stratification variable, the user should specify `strat_cat = strat_cat` in the `stratify()` step. Note that it is possible to use this in combination with continuous stratification variables.
 
 The summary statistics can be viewed by loading the file `<outfile>.assoc`
 ```
