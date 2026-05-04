@@ -8,8 +8,8 @@ Divides cases into subgroups (strata) based on stratification variables. Control
 
 ```r
 strata <- stratify(pheno,
-                   strat_cont = strat_cont,  # continuous variable(s)
-                   strat_cat  = strat_cat,   # categorical variable(s)
+                   strat_cont = strat_cont,  # continuous variable(s) in PLINK format
+                   strat_cat  = strat_cat,   # categorical variable(s) in PLINK format
                    K = 5)                    # number of quantile groups
 ```
 
@@ -32,9 +32,7 @@ The returned object includes:
 
 ## Function: `compute_gencov()`
 
-Estimates genetic covariances and correlations between strata using 
-a SumHer-based approach via LDAK. This step is computationally intensive 
-and runs a GWAS for each stratum internally.
+Performs a GWAS on each stratum and estimates genetic covariances and correlations between strata using an approach analogous to SumHer. This step is computationally most intensive.
 
 ## Usage
 
@@ -47,7 +45,7 @@ gencov <- compute_gencov(strata, filename, nr_blocks = 1000, outfile)
 |---|---|
 | `strata` | Output from `stratify()` |
 | `filename` | PLINK file prefix |
-| `nr_blocks` | Number of jackknife blocks for SE estimation |
+| `nr_blocks` | Number of SNPs in each genotype block in GWAS analysis |
 | `outfile` | Output file prefix |
 
 ## Output
@@ -59,8 +57,7 @@ gencov <- compute_gencov(strata, filename, nr_blocks = 1000, outfile)
 
 ## Function: `transform()`
 
-Computes a single transformed phenotype as a weighted combination of 
-stratum indicators. Weights are derived from the genetic covariance 
+Computes a single transformed phenotype as a weighted combination of stratum indicators. Weights are derived from the genetic covariance 
 structure to maximise expected GWAS power.
 
 ## Usage
@@ -72,15 +69,13 @@ trans <- transform(strata, gencov, outfile)
 ## Output
 - `$transformed_pheno` — the transformed phenotype values
 - `$weights` — per-stratum weights used in transformation
-- `$inflation_criteria` — expected lambda inflation (useful QC metric for 
-  continuous stratification variables)
+- `$inflation_criteria` — inflation criteria of continuous stratification variables
 
 # Step 4 – GWAS Analysis
 
 ## Function: `linear()`
 
-Performs genome-wide linear regression on the transformed phenotype, 
-optionally including covariates.
+Performs genome-wide linear regression on the transformed phenotype, optionally including covariates.
 
 ## Usage
 
@@ -89,8 +84,6 @@ results <- linear(trans, filename, outfile, nr_blocks = 1000, cov = cov)
 ```
 
 ## Notes
-- Uses linear regression regardless of the original phenotype scale, 
-  since the transformed phenotype is continuous
-- Including covariates (especially PCs) is strongly recommended to 
-  control for population stratification
+- Uses linear regression regardless of the original phenotype scale, since the transformed phenotype is continuous
+- Including covariates (especially PCs) is strongly recommended to control for population stratification
 - Output is written to `<outfile>.assoc`
