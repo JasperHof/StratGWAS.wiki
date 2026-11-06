@@ -87,3 +87,6 @@ results <- linear(trans, filename, outfile, nr_blocks = 1000, cov = cov)
 - Uses linear regression regardless of the original phenotype scale, since the transformed phenotype is continuous
 - Including covariates (especially PCs) is strongly recommended to control for population stratification
 - Output is written to `<outfile>.assoc`
+
+## Using mixed-model association analysis
+Analysis using a classical linear (or logistic) regression can produce false positives when there is relatedness present in the data. In such situations, we recommend analyzing the transformed phenotype in a mixed-model association tool, such as LDAK-KVIK. This approach will control for false positives when there are related individuals in the data, moreover it can improve statistical power by conditioning on SNPs distal to the one being tested through leave-one-chromosome-out (LOCO) polygenic scores.
