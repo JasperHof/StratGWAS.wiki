@@ -27,7 +27,7 @@ outfile  <- "path/to/output/prefix"
 
 # Run the four-step workflow
 strata  <- stratify(pheno, strat_cont = strat_cont, K = 5)
-gencov  <- compute_gencov(strata, filename, nr_blocks = 1000, outfile)
+gencov  <- compute_gencov(strata, filename, cov = cov, nr_blocks = 1000, outfile)
 trans   <- transform(strata, gencov, outfile)
 linear(trans, filename, outfile, nr_blocks = 1000, cov = cov)
 ```
